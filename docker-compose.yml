@@ -1,0 +1,30 @@
+# Поднимает PostgreSQL и автоматически прогоняет миграции + сид
+# (файлы из backend/migrations выполняются по алфавиту при первом запуске).
+#
+#   docker compose up -d
+#
+# Затем:
+#   cd backend  && go run .
+#   cd frontend && npm install && npm run dev
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: notesmd-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: notesmd
+    ports:
+      - "5432:5432"
+    volumes:
+      - notesmd-data:/var/lib/postgresql/data
+      - ./backend/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d notesmd"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  notesmd-data:

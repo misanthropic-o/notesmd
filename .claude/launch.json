@@ -1,0 +1,33 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "frontend",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "cwd": "frontend",
+      "autoPort": true
+    },
+    {
+      "name": "goodlak",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["server.js"],
+      "cwd": "goodlak",
+      "port": 3000
+    },
+    {
+      "name": "magistral",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["server.js"],
+      "cwd": "magistral",
+      "port": 3201
+    },
+    {
+      "name": "modnyashka",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["server.js"],
+      "cwd": "modnyashka",
+      "port": 3202
+    }
+  ]
+}

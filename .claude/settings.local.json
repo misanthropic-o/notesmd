@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(go version *)",
+      "Bash(go mod *)",
+      "PowerShell(cd \"C:\\\\Users\\\\w3seh\\\\Documents\\\\ывыв\\\\frontend\"; npm install next@14.2 --no-audit --no-fund 2>&1 | Select-Object -Last 8; \"---installed next version:\"; \\(Get-Content package.json | ConvertFrom-Json\\).dependencies.next)",
+      "PowerShell(cd \"C:\\\\Users\\\\w3seh\\\\Documents\\\\ывыв\\\\frontend\"; $env:NEXT_TELEMETRY_DISABLED=\"1\"; npm run build 2>&1 | Select-Object -Last 60)",
+      "PowerShell(winget install --id GoLang.Go -e --scope user --accept-source-agreements --accept-package-agreements 2>&1)",
+      "PowerShell($ErrorActionPreference='SilentlyContinue')",
+      "PowerShell($go=\"C:\\\\Program Files\\\\Go\\\\bin\\\\go.exe\"; cd \"C:\\\\Users\\\\w3seh\\\\Documents\\\\ывыв\\\\backend\"; & $go build ./... 2>&1; if \\($?\\) { \"BUILD OK\" }; & $go vet ./... 2>&1; if \\($?\\) { \"VET OK\" })"
+    ]
+  }
+}

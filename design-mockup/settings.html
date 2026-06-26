@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<!--
+  settings.html — SETTINGS & EXPORT
+  Shows: [F6] export options, [F2] custom validation (rename field states),
+         [F11] session timer info, [F8] connection status, [F4] idle timeout setting.
+-->
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Настройки и экспорт — notes.md</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .set-wrap { max-width: 720px; margin: 0 auto; padding: 32px 24px 80px; }
+    .set-wrap h1 { font-size:30px; font-weight:800; letter-spacing:-.02em; margin:0 0 24px; }
+    .card { border:1px solid var(--border); border-radius:10px; padding:20px; margin-bottom:18px; }
+    .card h2 { font-size:16px; margin:0 0 4px; }
+    .card .sub { color:var(--text-soft); font-size:13px; margin:0 0 16px; }
+    .opt-row { display:flex; align-items:center; gap:12px; padding:10px 0; border-top:1px solid var(--border); }
+    .opt-row:first-of-type { border-top:none; }
+    .opt-row .grow { flex:1; }
+    .opt-row .name { font-size:14px; }
+    .opt-row .desc { font-size:12px; color:var(--text-faint); }
+    .status-row { display:flex; align-items:center; gap:10px; font-size:14px; }
+    .status-led { width:9px;height:9px;border-radius:50%; }
+    .led-on { background:var(--green); box-shadow:0 0 0 3px rgba(79,157,105,.18); }
+    .led-off { background:var(--red); box-shadow:0 0 0 3px rgba(224,62,62,.18); }
+    .timer-big { font-family:var(--mono); font-size:26px; font-weight:700; }
+    select.inp { font-family:inherit; font-size:13.5px; padding:6px 10px; border:1px solid var(--border-strong); border-radius:6px; background:#fff; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="workspace"><span class="avatar">md</span><span>notes.md</span><span class="chev">▾</span></div>
+      <div class="sidebar-search">
+        <span class="icon-search">⌕</span>
+        <input type="text" placeholder="Поиск по страницам…">
+        <button class="filter-btn" title="Фильтры">⚙</button>
+      </div>
+      <div class="side-section">Страницы</div>
+      <ul class="page-list">
+        <li class="page-item"><a href="index.html" style="text-decoration:none;display:flex;gap:7px;align-items:center;width:100%"><span class="emoji">🗺️</span> Проект «Атлас»</a></li>
+        <li class="page-item"><span class="emoji">📥</span> Входящие</li>
+        <li class="page-item"><span class="emoji">📚</span> Список для чтения</li>
+      </ul>
+      <div class="side-section" style="border-top:1px solid var(--border);padding-top:10px">Ещё</div>
+      <ul class="page-list" style="flex:0 0 auto">
+        <li class="page-item"><a href="pages.html" style="text-decoration:none;display:flex;gap:7px;align-items:center;width:100%"><span class="emoji">🗂️</span> Все страницы</a></li>
+        <li class="page-item is-active"><span class="emoji">⚙️</span> Настройки и экспорт</li>
+        <li class="page-item"><a href="error.html" style="text-decoration:none;display:flex;gap:7px;align-items:center;width:100%"><span class="emoji">🚧</span> Страница ошибки</a></li>
+        <li class="page-item"><a href="auth.html" style="text-decoration:none;display:flex;gap:7px;align-items:center;width:100%"><span class="emoji">🚪</span> Вход / выход</a></li>
+      </ul>
+      <div class="lib-note">Редактор на основе <code>your-editor-lib</code></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumb"><span class="current">⚙️ Настройки и экспорт</span></div>
+        <div class="topbar-spacer"></div>
+        <div class="activity-dot" title="Вы активны"><span class="led"></span> Активность</div>
+        <div class="session-timer"><span class="label">Сессия</span> 01:25:02</div>
+      </header>
+
+      <div class="editor-scroll">
+        <div class="set-wrap">
+          <h1>Настройки и экспорт</h1>
+
+          <!-- [F6] EXPORT -->
+          <div class="card">
+            <h2>Экспорт</h2>
+            <p class="sub">Скачайте свои страницы. Выберите формат и объём.</p>
+            <div class="opt-row">
+              <div class="grow"><div class="name">📄 Markdown</div><div class="desc">Обычные файлы <code style="font-family:var(--mono)">.md</code>, по одному на страницу, в архиве.</div></div>
+              <button class="btn">Экспорт</button>
+            </div>
+            <div class="opt-row">
+              <div class="grow"><div class="name">📕 PDF</div><div class="desc">Готовый документ с обложкой и оформлением.</div></div>
+              <button class="btn">Экспорт</button>
+            </div>
+            <div class="opt-row">
+              <div class="grow"><div class="name">🗂 Резервная копия JSON</div><div class="desc">Всё пространство, включая теги и метаданные.</div></div>
+              <button class="btn">Экспорт</button>
+            </div>
+            <div class="opt-row">
+              <div class="grow"><div class="name">Объём</div><div class="desc">Что включить в экспорт.</div></div>
+              <select class="inp"><option>Текущая страница</option><option>Эта папка</option><option>Всё пространство</option></select>
+            </div>
+          </div>
+
+          <!-- [F2] CUSTOM VALIDATION — rename / workspace slug field shown in 3 states -->
+          <div class="card">
+            <h2>Название и адрес пространства</h2>
+            <p class="sub">Состояния кастомной валидации (корректно / ошибка / нейтрально).</p>
+
+            <div class="field is-valid">
+              <label>Название пространства <span class="counter">8 / 50</span></label>
+              <input value="notes.md">
+              <div class="hint">✓ Всё в порядке.</div>
+            </div>
+
+            <div class="field is-error">
+              <label>Адрес (slug) пространства</label>
+              <input value="мои заметки!">
+              <div class="hint">Только строчные латинские буквы, цифры и дефисы. Без пробелов и символов.</div>
+            </div>
+
+            <div class="field">
+              <label>Резервный e-mail</label>
+              <input placeholder="you@example.com">
+              <div class="hint">Используется, если вас выкинет из-за бездействия.</div>
+            </div>
+          </div>
+
+          <!-- [F11] SESSION TIMER + [F4] IDLE TIMEOUT -->
+          <div class="card">
+            <h2>Сессия</h2>
+            <p class="sub">Таймер сессии продолжает идти, даже если перезагрузить страницу.</p>
+            <div class="opt-row">
+              <div class="grow"><div class="name">Время текущей сессии</div><div class="desc">Сохраняется — переживает перезагрузку и повторное открытие.</div></div>
+              <span class="timer-big">01:25:02</span>
+            </div>
+            <div class="opt-row">
+              <div class="grow"><div class="name">Тайм-аут бездействия</div><div class="desc">Показать модалку с обратным отсчётом после такого времени простоя.</div></div>
+              <select class="inp"><option>5 минут</option><option selected>10 минут</option><option>30 минут</option></select>
+            </div>
+          </div>
+
+          <!-- [F8] CONNECTION STATUS -->
+          <div class="card">
+            <h2>Соединение</h2>
+            <p class="sub">Приложение предупреждает о потере связи и сохраняет данные локально.</p>
+            <div class="opt-row">
+              <div class="status-row"><span class="status-led led-on"></span> Онлайн — синхронизировано</div>
+            </div>
+            <div class="opt-row">
+              <div class="status-row"><span class="status-led led-off"></span> Офлайн — 3 изменения в локальной очереди</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="demo.js"></script>
+</body>
+</html>

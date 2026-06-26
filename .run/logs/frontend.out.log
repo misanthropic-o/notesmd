@@ -1,0 +1,12 @@
+
+> notesmd-frontend@1.0.0 dev
+> next dev
+
+▲ Next.js 16.2.9 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.56.1:3000
+✓ Ready in 2.1s
+
+ GET / 200 in 1301ms (next.js: 489ms, application-code: 812ms)
+ GET / 200 in 1401ms (next.js: 671ms, application-code: 730ms)
+ GET /?id=736f81c8-fa32-4a5b-8980-7e6081d3d826 200 in 115ms (next.js: 21ms, application-code: 93ms)

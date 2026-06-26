@@ -1,0 +1,139 @@
+{
+  "pages": [
+    {
+      "id": "09f0bfa5-df9a-4666-a99c-c93bdc90f5ee",
+      "title": "Проект «Атлас»",
+      "emoji": "🗺️",
+      "body": "## Обзор\n\n«Атлас» — рабочее пространство для нового приложения заметок.\n\n## Задачи\n\n- [x] Выбрать стек\n- [ ] Подключить поиск\n- [ ] Офлайн-режим\n\n> 💡 Это резервный Node-бэкенд.",
+      "tags": [
+        "работа"
+      ],
+      "wordCount": 30,
+      "authorId": null,
+      "createdAt": "2026-06-26T06:15:33.991Z",
+      "updatedAt": "2026-06-26T06:15:33.991Z"
+    },
+    {
+      "id": "8b4c6c9c-b36c-4b0f-bd9c-c6ac7115f790",
+      "title": "Случайные идеи",
+      "emoji": "💡",
+      "body": "- Тёмная тема\n- Горячие клавиши\n- Экспорт в PDF",
+      "tags": [
+        "идеи"
+      ],
+      "wordCount": 10,
+      "authorId": null,
+      "createdAt": "2026-06-25T04:15:33.991Z",
+      "updatedAt": "2026-06-25T04:15:33.991Z"
+    },
+    {
+      "id": "ea78418d-6ce1-4c0a-9c1f-13e844c258e8",
+      "title": "Цели на 3 кв.",
+      "emoji": "🎯",
+      "body": "## Q3\n\n- Запустить бету\n- 1000 пользователей",
+      "tags": [
+        "работа"
+      ],
+      "wordCount": 8,
+      "authorId": null,
+      "createdAt": "2026-06-23T06:15:33.991Z",
+      "updatedAt": "2026-06-23T06:15:33.991Z"
+    },
+    {
+      "id": "eb0a594e-2361-4b24-90a7-95f903d0054f",
+      "title": "Журнал экспериментов",
+      "emoji": "🧪",
+      "body": "### Эксперимент 1\nГипотеза про пагинацию.",
+      "tags": [
+        "работа",
+        "идеи"
+      ],
+      "wordCount": 6,
+      "authorId": null,
+      "createdAt": "2026-06-21T06:15:33.991Z",
+      "updatedAt": "2026-06-21T06:15:33.991Z"
+    },
+    {
+      "id": "67e16a63-48da-4514-8c6d-a57661c4312c",
+      "title": "Список для чтения",
+      "emoji": "📚",
+      "body": "- *DDIA*\n- *The Go Programming Language*",
+      "tags": [
+        "дневник"
+      ],
+      "wordCount": 7,
+      "authorId": null,
+      "createdAt": "2026-06-18T06:15:33.991Z",
+      "updatedAt": "2026-06-18T06:15:33.991Z"
+    },
+    {
+      "id": "272d57fd-4f56-4cad-8d99-855e8760fbed",
+      "title": "Архив: старое",
+      "emoji": "🗄️",
+      "body": "Устаревший документ.",
+      "tags": [
+        "архив"
+      ],
+      "wordCount": 2,
+      "authorId": null,
+      "createdAt": "2026-06-06T06:15:33.991Z",
+      "updatedAt": "2026-06-06T06:15:33.991Z"
+    },
+    {
+      "id": "fddac8cf-ecc9-4467-804d-c713fd734465",
+      "title": "Идеи для маркетинга",
+      "emoji": "📣",
+      "body": "- Лендинг\n- Демо-видео",
+      "tags": [
+        "идеи"
+      ],
+      "wordCount": 4,
+      "authorId": null,
+      "createdAt": "2026-06-14T06:15:33.991Z",
+      "updatedAt": "2026-06-14T06:15:33.991Z"
+    },
+    {
+      "id": "b86bef2f-8c38-48ed-97fb-f38503d82d46",
+      "title": "Ретроспектива",
+      "emoji": "🔁",
+      "body": "Что улучшить в следующем спринте.",
+      "tags": [
+        "работа"
+      ],
+      "wordCount": 5,
+      "authorId": null,
+      "createdAt": "2026-06-12T06:15:33.991Z",
+      "updatedAt": "2026-06-12T06:15:33.991Z"
+    },
+    {
+      "id": "737e9569-cf9a-449a-9b46-29a9445aad72",
+      "title": "??????? ?? Node",
+      "emoji": "📄",
+      "body": "# ??????\n\n- [x] ??????\n- [ ] ???",
+      "tags": [
+        "????"
+      ],
+      "wordCount": 9,
+      "authorId": "4dda331f-14d6-4b41-b90b-218e78b42b25",
+      "createdAt": "2026-06-26T06:15:55.128Z",
+      "updatedAt": "2026-06-26T06:15:55.129Z"
+    }
+  ],
+  "users": [
+    {
+      "id": "4dda331f-14d6-4b41-b90b-218e78b42b25",
+      "email": "nt718206547@x.io",
+      "name": "????",
+      "bio": "",
+      "avatarEmoji": "🙂",
+      "passwordHash": "$2a$10$AAHsq2Nqb1vZWYdnXS5utO9XXQ779fvnC79NJKrpZ5b8xNmacgzDa",
+      "createdAt": "2026-06-26T06:15:55.062Z"
+    }
+  ],
+  "sessions": {
+    "c3ddb11a437031ee7c33304611546dd22d1a9d256f6347357aba8bd7db3616ad": {
+      "userId": "4dda331f-14d6-4b41-b90b-218e78b42b25",
+      "expiresAt": 1785046555063
+    }
+  }
+}

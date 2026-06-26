@@ -1,0 +1,18 @@
+{
+  "name": "notesmd-backend-node",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Node-only fallback backend for notes.md — mirrors the Go API (no Go/Docker/Postgres needed)",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "markdown-it": "^14.1.0",
+    "markdown-it-task-lists": "^2.1.1"
+  }
+}
